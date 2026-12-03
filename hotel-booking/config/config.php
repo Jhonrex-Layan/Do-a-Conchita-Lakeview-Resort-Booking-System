@@ -1,14 +1,16 @@
 <?php
 // Edit these values to match your XAMPP / hosting setup.
 return [
-    'db' => [
-        'host'    => '127.0.0.1',
-        'port'    => 3306,
-        'name'    => 'conchita_booking',
-        'user'    => 'root',
-        'pass'    => '',            // XAMPP default is an empty password
-        'charset' => 'utf8mb4',
-    ],
+    
+'db' => [
+    'host'    => getenv('DB_HOST') ?: '127.0.0.1',
+    'port'    => getenv('DB_PORT') ?: 3306,
+    'name'    => getenv('DB_NAME') ?: 'conchita_booking',
+    'user'    => getenv('DB_USER') ?: 'root',
+    'pass'    => getenv('DB_PASS') ?: '',
+    'charset' => 'utf8mb4',
+],
+
     'app' => [
         'name'     => 'Doña Conchita Hotel',
         'timezone' => 'Asia/Manila',
