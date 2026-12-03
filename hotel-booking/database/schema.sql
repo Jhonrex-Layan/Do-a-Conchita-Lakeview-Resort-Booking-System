@@ -3,8 +3,6 @@
 -- Import with phpMyAdmin or:  mysql -u root < database/schema.sql
 -- (The admin account is created by install.php, which hashes the password with password_hash().)
 
-CREATE DATABASE IF NOT EXISTS conchita_booking CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE conchita_booking;
 
 SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS activity_logs, settings, rates, stay_records, payments, booking_charges, breakfast_requests,
