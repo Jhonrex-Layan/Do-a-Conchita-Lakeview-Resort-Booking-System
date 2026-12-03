@@ -1,0 +1,6 @@
+[26-Nov-2026 12:25:20 Asia/Manila] PHP Parse error:  syntax error, unexpected single-quoted string "), c.photo_url) AS photo_url, ...", expecting ")" in C:\xampp\htdocs\hotel-booking\app\BookingService.php on line 14
+[26-Nov-2026 12:25:56 Asia/Manila] PHP Parse error:  syntax error, unexpected single-quoted string "), c.photo_url) AS photo_url, ...", expecting ")" in C:\xampp\htdocs\hotel-booking\app\BookingService.php on line 14
+[26-Nov-2026 12:26:00 Asia/Manila] PHP Parse error:  syntax error, unexpected single-quoted string "), c.photo_url) AS photo_url, ...", expecting ")" in C:\xampp\htdocs\hotel-booking\app\BookingService.php on line 14
+[26-Nov-2026 12:26:48 Asia/Manila] PHP Parse error:  syntax error, unexpected single-quoted string "), c.photo_url) AS photo_url, ...", expecting ")" in C:\xampp\htdocs\hotel-booking\app\BookingService.php on line 14
+[26-Nov-2026 12:37:49 Asia/Manila] PHP Parse error:  syntax error, unexpected single-quoted string "), c.photo_url) AS photo_url, ...", expecting ")" in C:\xampp\htdocs\hotel-booking\app\BookingService.php on line 14
+[26-Nov-2026 12:38:57 Asia/Manila] PHP Parse error:  syntax error, unexpected single-quoted string "), c.photo_url) AS photo_url, ...", expecting ")" in C:\xampp\htdocs\hotel-booking\app\BookingService.php on line 14
