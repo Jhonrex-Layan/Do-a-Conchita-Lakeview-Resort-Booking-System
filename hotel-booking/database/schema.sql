@@ -3,12 +3,6 @@
 -- Import with phpMyAdmin or:  mysql -u root < database/schema.sql
 -- (The admin account is created by install.php, which hashes the password with password_hash().)
 
-
-SET FOREIGN_KEY_CHECKS = 0;
-DROP TABLE IF EXISTS activity_logs, settings, rates, stay_records, payments, booking_charges, breakfast_requests,
-  extra_bed_requests, guest_ids, booking_status_history, bookings, room_blocks, rooms, room_categories, guests, customers, users;
-SET FOREIGN_KEY_CHECKS = 1;
-
 -- ---------------------------------------------------------------- users (administrators and front desk staff)
 CREATE TABLE users (
   user_id         INT UNSIGNED NOT NULL AUTO_INCREMENT,
