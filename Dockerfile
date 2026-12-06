@@ -1,69 +1,52 @@
 
-# Doña Conchita Lakeview Resort Booking System
-# PHP 8.3 + Apache + MySQL + Railway
-
 FROM php:8.3-apache
 
-# STEP 1: Fix Apache MPM conflict
+# --------------------------------------------------
+# 1. Clean Apache MPM configuration
+# --------------------------------------------------
 RUN set -eux; \
-    a2dismod mpm_event 2>/dev/null || true; \
-    a2dismod mpm_worker 2>/dev/null || true; \
-    a2dismod mpm_prefork 2>/dev/null || true; \
-    rm -f /etc/apache2/mods-enabled/mpm_*.load; \
-    rm -f /etc/apache2/mods-enabled/mpm_*.conf; \
+    a2dismod mpm_event mpm_worker mpm_prefork 2>/dev/null || true; \
+    find /etc/apache2/mods-enabled -maxdepth 1 \
+      \( -name 'mpm_*.load' -o -name 'mpm_*.conf' \) \
+      -delete; \
+    find /etc/apache2/mods-available -maxdepth 1 \
+      \( -name 'mpm_event.load' -o -name 'mpm_event.conf' \
+      -o -name 'mpm_worker.load' -o -name 'mpm_worker.conf' \) \
+      -delete; \
     a2enmod mpm_prefork; \
-    echo "Checking Apache MPM configuration:"; \
-    apache2ctl -M 2>&1; \
     test "$(apache2ctl -M 2>/dev/null | grep -Ec 'mpm_.*_module')" -eq 1
 
-# STEP 2: Install PHP extensions
-RUN docker-php-ext-install pdo_mysql \
-    && a2enmod rewrite headers
+# --------------------------------------------------
+# 2. Install PHP extensions
+# --------------------------------------------------
+RUN docker-php-ext-install pdo_mysql
 
-# STEP 3: Apache permissions
-RUN printf '<Directory /var/www/html>\n\
-    AllowOverride All\n\
-    Require all granted\n\
-</Directory>\n\
-ServerName localhost\n' \
-> /etc/apache2/conf-available/app.conf \
-    && a2enconf app
+# --------------------------------------------------
+# 3. Enable Apache modules
+# --------------------------------------------------
+RUN a2enmod rewrite headers
 
-# STEP 4: PHP configuration
-RUN printf 'upload_max_filesize=8M\n\
-post_max_size=10M\n\
-memory_limit=256M\n\
-date.timezone=Asia/Manila\n' \
-> /usr/local/etc/php/conf.d/app.ini
+# --------------------------------------------------
+# 4. Application directory
+# --------------------------------------------------
+WORKDIR /var/www/html
 
-# STEP 5: Copy application
 COPY . /var/www/html/
 
-# Support nested hotel-booking directory
-RUN if [ ! -f /var/www/html/index.php ] && \
-    [ -f /var/www/html/hotel-booking/index.php ]; then \
-    cp -a /var/www/html/hotel-booking/. /var/www/html/ \
-    && rm -rf /var/www/html/hotel-booking; \
-    fi
+# --------------------------------------------------
+# 5. Install runtime entrypoint
+# --------------------------------------------------
+COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 
-# STEP 6: Protect application directories
-RUN for d in app config database views storage storage/ids storage/logs; do \
-    mkdir -p "/var/www/html/$d" \
-    && printf 'Require all denied\n' > "/var/www/html/$d/.htaccess"; \
-    done \
-    && printf 'Options -Indexes\n\
-<FilesMatch "\\.(sql|log|md|lock)$">\n\
-    Require all denied\n\
-</FilesMatch>\n' > /var/www/html/.htaccess
-
-# STEP 7: Configure startup script
-RUN cp /var/www/html/docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh \
-    && sed -i 's/\r$//' /usr/local/bin/docker-entrypoint.sh \
-    && chmod +x /usr/local/bin/docker-entrypoint.sh \
+RUN chmod +x /usr/local/bin/docker-entrypoint.sh \
     && chown -R www-data:www-data /var/www/html
+
+# --------------------------------------------------
+# 6. Apache runtime configuration
+# --------------------------------------------------
+ENV APACHE_DOCUMENT_ROOT=/var/www/html
 
 EXPOSE 80
 
-ENTRYPOINT ["docker-entrypoint.sh"]
-
+ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
 CMD ["apache2-foreground"]
