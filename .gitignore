@@ -1,0 +1,10 @@
+.git
+*.zip
+# never ship real guest ID photos, logs, or the local install lock
+storage/ids/*
+!storage/ids/.htaccess
+storage/logs/*
+!storage/logs/.htaccess
+storage/installed.lock
+
+# local only
