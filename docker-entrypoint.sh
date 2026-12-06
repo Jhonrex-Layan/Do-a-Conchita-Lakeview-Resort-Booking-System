@@ -2,6 +2,12 @@
 # Puts storage/ (ID photos, logs, installed.lock) on the Railway volume so it survives redeploys.
 # Mount the volume at /data. Without a volume the app still runs, but those files are lost on every deploy.
 set -e
+
+# Safety net: make sure only ONE Apache MPM (prefork) is enabled before Apache starts.
+rm -f /etc/apache2/mods-enabled/mpm_event.* /etc/apache2/mods-enabled/mpm_worker.*
+[ -e /etc/apache2/mods-enabled/mpm_prefork.load ] || ln -s /etc/apache2/mods-available/mpm_prefork.load /etc/apache2/mods-enabled/mpm_prefork.load
+[ -e /etc/apache2/mods-enabled/mpm_prefork.conf ] || ln -s /etc/apache2/mods-available/mpm_prefork.conf /etc/apache2/mods-enabled/mpm_prefork.conf
+
 APP=/var/www/html
 DATA=/data
 
