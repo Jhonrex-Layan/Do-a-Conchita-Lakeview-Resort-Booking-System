@@ -7,10 +7,13 @@ RUN echo "=== BUILD MARKER: dockerfile-mpm-fix-v4 ==="
 # Apache must load exactly ONE MPM. mod_php needs prefork, so disable the others.
 # This runs BEFORE the PORT edits so apache2ctl can parse the default config.
 # The build FAILS if anything other than exactly one MPM is loaded, so a bad image never deploys.
-RUN a2dismod -f mpm_event mpm_worker || true \
+
+RUN rm -f /etc/apache2/mods-enabled/mpm_*.load \
+          /etc/apache2/mods-enabled/mpm_*.conf \
  && a2enmod mpm_prefork \
  && apache2ctl -M 2>&1 | grep -i mpm_ \
  && [ "$(apache2ctl -M 2>/dev/null | grep -c mpm_)" = "1" ]
+
 
 RUN docker-php-ext-install pdo_mysql \
  && a2enmod rewrite headers \
