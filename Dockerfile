@@ -1,6 +1,9 @@
 # Doña Conchita booking system on Railway: PHP 8.3 + Apache (the app relies on .htaccess files)
 FROM php:8.3-apache
 
+# Build marker: if you do not see this line in Railway's BUILD log, Railway is not building this file.
+RUN echo "=== BUILD MARKER: dockerfile-mpm-fix-v4 ==="
+
 # Apache must load exactly ONE MPM. mod_php needs prefork, so disable the others.
 # This runs BEFORE the PORT edits so apache2ctl can parse the default config.
 # The build FAILS if anything other than exactly one MPM is loaded, so a bad image never deploys.
