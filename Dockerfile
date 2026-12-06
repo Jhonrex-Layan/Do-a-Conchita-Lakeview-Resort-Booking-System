@@ -2,7 +2,8 @@
 FROM php:8.3-apache
 
 RUN docker-php-ext-install pdo_mysql \
- && (a2dismod mpm_event mpm_worker || true) \
+ && rm -f /etc/apache2/mods-enabled/mpm_*.load \
+          /etc/apache2/mods-enabled/mpm_*.conf \
  && a2enmod mpm_prefork rewrite headers \
  && printf '<Directory /var/www/html>\n    AllowOverride All\n    Require all granted\n</Directory>\nServerName localhost\n' > /etc/apache2/conf-available/app.conf \
  && a2enconf app
